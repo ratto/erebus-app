@@ -1,78 +1,60 @@
-# React + TypeScript + Vite
+# erebus-app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend of the Erebus ecosystem: a React 19 + Vite + TypeScript single-page application.
+The design is described in the app HLD, in the `erebus-project` repository (`docs/hld-erebus-app.md`).
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 26 or later, with npm.
 
-## React Compiler
+## Setup
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npx cypress install   # only if the Cypress binary is missing
+npm run dev           # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+`package-lock.json` is not versioned: `npm install` generates it locally.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`.env.example` lists the environment variables. The hello world page does not call the API yet, so no `.env` file is needed.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type check and build for production |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the Vitest tests once |
+| `npm run test:watch` | Run the Vitest tests in watch mode |
+| `npm run e2e` | Run the Cypress tests (the development server must be running) |
+| `npm run e2e:open` | Open the Cypress app (the development server must be running) |
+
+## Structure
+
+The application follows MVVM with factory-pattern components and hooks (ADR-007).
 
 ```
+src/
+├── components/   # View: general/ (shared) and pages/
+├── hooks/        # ViewModel: Domain Hooks
+├── gateways/     # Model: HTTP calls to erebus-api
+├── domain/       # Model: domain entities
+├── router/       # Routes
+├── store/        # Redux store and slices
+├── query/        # TanStack Query client
+├── i18n/         # Translations
+├── theme/        # styled-components theme
+└── test/         # Vitest setup
+tests/cypress/    # Cypress (E2E) only
+```
+
+Each component and hook has its own folder, with its tests beside the code: `index.spec.tsx` for components and `index.test.ts(x)` for hooks and other modules.
+
+The React Compiler is enabled through Babel, which affects development and build performance.
+
+## License
+
+See [LICENSE](LICENSE), [DaemonLicense-en.md](DaemonLicense-en.md) and [DaemonLicense-pt.md](DaemonLicense-pt.md).
