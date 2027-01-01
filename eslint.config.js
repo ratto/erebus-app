@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "coverage"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
@@ -20,7 +20,11 @@ export default defineConfig([
     ],
     languageOptions: {
       parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
+        project: [
+          "./tsconfig.node.json",
+          "./tsconfig.app.json",
+          "./tests/cypress/tsconfig.json",
+        ],
         tsconfigRootDir: import.meta.dirname,
       },
       globals: globals.browser,
