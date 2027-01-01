@@ -29,6 +29,7 @@ npm run dev           # http://localhost:5173
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Vitest tests once |
 | `npm run test:watch` | Run the Vitest tests in watch mode |
+| `npm run test:coverage` | Run the tests with V8 coverage of `src/`; the HTML report is `coverage/index.html` |
 | `npm run e2e` | Run the Cypress tests (the development server must be running) |
 | `npm run e2e:open` | Open the Cypress app (the development server must be running) |
 
@@ -53,7 +54,7 @@ tests/cypress/    # Cypress (E2E) only
 
 Each component and hook has its own folder, with its tests beside the code: `index.spec.tsx` for components and `index.test.ts(x)` for hooks and other modules.
 
-The React Compiler is enabled through Babel, which affects development and build performance.
+The React Compiler is enabled through Babel, which affects development and build performance. `test:coverage` runs without it, because its memoization branches would distort the report.
 
 ## License
 
