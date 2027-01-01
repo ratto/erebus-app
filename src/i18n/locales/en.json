@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Project Erebus"
+  },
+  "header": {
+    "phase": "Phase 1 · Query service"
+  },
+  "nav": {
+    "label": "Page sections",
+    "service": "Service",
+    "campaigns": "Campaigns",
+    "roadmap": "Roadmap",
+    "api": "API"
+  },
+  "theme": {
+    "button": "Theme · {{theme}}",
+    "light": "Light",
+    "dark": "Dark",
+    "switchToLight": "Switch to the light theme",
+    "switchToDark": "Switch to the dark theme"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "status": {
+    "planned": "Planned",
+    "inConstruction": "In construction"
+  },
+  "hero": {
+    "eyebrow": "Sistema Daemon · Módulo Básico 1.04",
+    "titleFirst": "Analog rules,",
+    "titleSecond": "finally searchable.",
+    "summary": "Erebus aims to bring the Sistema Daemon tables to the digital world: weapons, protections, skills, enhancements and spells, served by an API and browsable in seconds.",
+    "serviceButton": "See the service",
+    "roadmapButton": "Roadmap"
+  },
+  "highlights": {
+    "categories": {
+      "label": "Planned catalog categories",
+      "value": "7",
+      "detail": "melee · ranged · firearms · protections · skills · enhancements · spells"
+    },
+    "response": {
+      "label": "Response target",
+      "value": "< 150 ms",
+      "detail": "p95, embedded SQLite"
+    },
+    "coverage": {
+      "label": "Coverage goal",
+      "value": "100%",
+      "detail": "of the Basic Module items"
+    }
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "title": "The manual does not answer in the middle of a session.",
+    "lookup": "Game masters and players open the PDF and search for a weapon, skill or enhancement by hand: a slow process, with no search and no filter, at the worst possible moment, on someone's turn.",
+    "sources": "There is no single, versioned source that a program can query. The material is spread across the manual, netbooks, the official wiki and the community.",
+    "cost": "And there is a cost for the project: without a working data service, the Phase 2 rules engine has no base to start from. The whole schedule stalls.",
+    "risk": "Validating the architecture in a small, low-risk scope, read-only data, reduces rework before the engine depends on that same data."
+  },
+  "service": {
+    "eyebrow": "The service · Phase 1",
+    "title": "List, search, filter, see the detail.",
+    "intro": "Read-only by design: no runtime editing and no authentication. Rule simulations and calculations arrive with the engine.",
+    "api": {
+      "name": "erebus-api",
+      "title": "Data server",
+      "text": "Node.js + Express + TypeScript on SQLite, in MVC with Clean Architecture."
+    },
+    "app": {
+      "name": "erebus-app",
+      "title": "Query interface",
+      "text": "React + Vite + TypeScript in MVVM: the View makes no HTTP calls, the ViewModel orchestrates the data and exposes state, the Model talks to the API."
+    },
+    "engine": {
+      "name": "erebus-engine · Phase 2",
+      "title": "Rules engine",
+      "text": "C++ in a hexagonal architecture. It will run inside the API process, through a native binding, receiving from it the data it needs."
+    }
+  },
+  "preview": {
+    "title": "What a search will look like · static preview",
+    "placeholder": "Search weapon by name…",
+    "button": "Search",
+    "columns": {
+      "weapon": "Weapon",
+      "damage": "Damage",
+      "initiative": "Initiative",
+      "range": "Range"
+    },
+    "weapons": {
+      "long-sword": "Long Sword",
+      "rapier": "Rapier",
+      "military-axe": "Military Axe",
+      "hunting-spear": "Hunting Spear"
+    }
+  },
+  "campaigns": {
+    "eyebrow": "Campaign types · Módulo Básico, step 1",
+    "title": "Every campaign has its budget.",
+    "intro": "The campaign type sets the attribute, enhancement and skill points a character starts with, and how many enemies they carry.",
+    "columns": {
+      "type": "Campaign type",
+      "attributes": "Attributes",
+      "enhancements": "Enhancements",
+      "skills": "Skills",
+      "enemies": "Enemies",
+      "examples": "Examples"
+    },
+    "types": {
+      "realistic-terror": "Realistic / Terror",
+      "adventure-fantasy": "Adventure / Fantasy",
+      "medieval-horror": "Medieval Horror",
+      "espionage-heroic": "Espionage / Heroic",
+      "immortals-heroes": "Immortals / Heroes"
+    },
+    "perYears": "1 / {{years}} years",
+    "atLeast": "at least {{count}}",
+    "note": "Other settings follow the same generic rules: World War II, Ancient Egypt, pirates, Feudal Japan, Renaissance, Roman Empire, futuristic adventures, Vietnam War."
+  },
+  "roadmap": {
+    "eyebrow": "Roadmap",
+    "title": "Data first, then the engine.",
+    "phase1": {
+      "label": "Phase 1",
+      "text": "Query service: database, catalog endpoints, search screens and publication."
+    },
+    "phase2": {
+      "label": "Phase 2",
+      "text": "Rules engine, with tools to test its calculations."
+    },
+    "afterMvp": {
+      "label": "After the MVP",
+      "text": "Integrations with external game engines."
+    }
+  },
+  "api": {
+    "eyebrow": "API",
+    "title": "Plain REST, per entity.",
+    "intro": "Plain, conventional endpoints, so that any client reuses the same contract. Standard error format: 404 for an unknown id, 400 for an invalid parameter.",
+    "note": "Illustrative routes, subject to change.",
+    "detailNote": "… and /:id on each of them."
+  },
+  "footer": {
+    "summary": "Phase 1: the query service. Phase 2: the rules engine. The database comes first because everything else depends on it.",
+    "credits": "Sistema Daemon, open content © 1998 Daemon Editora. Authors: Marcelo Del Debbio, Norson Botrel et al. Used under the Daemon License.",
+    "manual": "Sistema Daemon · Daemon Editora · Manual 1.04 · Dec 2022",
+    "wiki": "Official wiki",
+    "repositories": "Source code on GitHub"
+  }
+}

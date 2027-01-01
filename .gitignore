@@ -24,3 +24,12 @@ dist-ssr
 *.sw?
 
 package-lock.json
+
+# Environment
+.env
+
+# Test output
+coverage
+tests/cypress/screenshots
+tests/cypress/videos
+tests/cypress/downloads
