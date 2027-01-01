@@ -19,22 +19,37 @@ function Probe() {
       <li>language: {language}</li>
       <li>query client: {String(hasQueryClient)}</li>
       <li>default theme: {String(theme === defaultTheme)}</li>
-      <li>{t('home.title')}</li>
+      <li>{t('nav.roadmap')}</li>
     </ul>
+  )
+}
+
+function renderProbe() {
+  render(
+    <AppProviders>
+      <Probe />
+    </AppProviders>,
   )
 }
 
 describe('AppProviders', () => {
   it('gives its children the store, query client, theme and translations', () => {
-    render(
-      <AppProviders>
-        <Probe />
-      </AppProviders>,
-    )
+    renderProbe()
 
     expect(screen.getByText('language: en')).toBeInTheDocument()
     expect(screen.getByText('query client: true')).toBeInTheDocument()
     expect(screen.getByText('default theme: true')).toBeInTheDocument()
-    expect(screen.getByText('Hello, Erebus')).toBeInTheDocument()
+    expect(screen.getByText('Roadmap')).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+  })
+
+  it('starts with the stored preferences', () => {
+    window.localStorage.setItem('erebus.preferences', '{"language":"pt-BR","themeChoice":"dark"}')
+
+    renderProbe()
+
+    expect(screen.getByText('Roteiro')).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    expect(document.documentElement).toHaveAttribute('lang', 'pt-BR')
   })
 })

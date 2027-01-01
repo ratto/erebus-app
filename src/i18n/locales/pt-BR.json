@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Project Erebus"
+  },
+  "header": {
+    "phase": "Fase 1 · Serviço de consulta"
+  },
+  "nav": {
+    "label": "Seções da página",
+    "service": "O serviço",
+    "campaigns": "Campanhas",
+    "roadmap": "Roteiro",
+    "api": "API"
+  },
+  "theme": {
+    "button": "Tema · {{theme}}",
+    "light": "Claro",
+    "dark": "Escuro",
+    "switchToLight": "Mudar para o tema claro",
+    "switchToDark": "Mudar para o tema escuro"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "status": {
+    "planned": "Planejado",
+    "inConstruction": "Em construção"
+  },
+  "hero": {
+    "eyebrow": "Sistema Daemon · Módulo Básico 1.04",
+    "titleFirst": "As regras analógicas,",
+    "titleSecond": "finalmente consultáveis.",
+    "summary": "Erebus quer levar as tabelas do Sistema Daemon para o mundo digital: armas, proteções, perícias, aprimoramentos e magias servidos por uma API e navegáveis em segundos.",
+    "serviceButton": "Ver o serviço",
+    "roadmapButton": "Roteiro"
+  },
+  "highlights": {
+    "categories": {
+      "label": "Categorias planejadas no catálogo",
+      "value": "7",
+      "detail": "armas brancas · à distância · de fogo · proteções · perícias · aprimoramentos · magias"
+    },
+    "response": {
+      "label": "Meta de resposta",
+      "value": "< 150 ms",
+      "detail": "p95, SQLite embutido"
+    },
+    "coverage": {
+      "label": "Meta de cobertura",
+      "value": "100%",
+      "detail": "dos itens do Módulo Básico"
+    }
+  },
+  "problem": {
+    "eyebrow": "O problema",
+    "title": "O manual não responde no meio da sessão.",
+    "lookup": "Mestres e jogadores abrem o PDF e procuram uma arma, perícia ou aprimoramento à mão — processo lento, sem busca nem filtro, no pior momento possível: o turno de alguém.",
+    "sources": "Não existe uma fonte única, versionada e consultável por programa. O material está espalhado entre manual, netbooks, wiki oficial e comunidade.",
+    "cost": "E há um custo de projeto: sem serviço de dados funcional, o motor de regras da Fase 2 não tem base para começar. O cronograma inteiro fica travado.",
+    "risk": "Validar a arquitetura num escopo pequeno e de baixo risco — dados somente-leitura — reduz retrabalho antes que o motor dependa desses mesmos dados."
+  },
+  "service": {
+    "eyebrow": "O serviço · Fase 1",
+    "title": "Listar, buscar, filtrar, ver detalhe.",
+    "intro": "Somente leitura por decisão de escopo: nada de cadastro em runtime nem autenticação. Simulações e cálculos de regras chegam com o motor.",
+    "api": {
+      "name": "erebus-api",
+      "title": "Servidor de dados",
+      "text": "Node.js + Express + TypeScript sobre SQLite, em MVC com Clean Architecture."
+    },
+    "app": {
+      "name": "erebus-app",
+      "title": "Interface de consulta",
+      "text": "React + Vite + TypeScript em MVVM: a View não faz HTTP, a ViewModel orquestra os dados e expõe estado, o Model fala com a API."
+    },
+    "engine": {
+      "name": "erebus-engine · Fase 2",
+      "title": "Motor de regras",
+      "text": "C++ em arquitetura hexagonal. Vai rodar dentro do processo da API, por ligação nativa, recebendo dela os dados de que precisa."
+    }
+  },
+  "preview": {
+    "title": "Como vai se parecer uma busca · prévia estática",
+    "placeholder": "Buscar arma por nome…",
+    "button": "Buscar",
+    "columns": {
+      "weapon": "Arma",
+      "damage": "Dano",
+      "initiative": "Iniciativa",
+      "range": "Alcance"
+    },
+    "weapons": {
+      "long-sword": "Espada Longa",
+      "rapier": "Florete",
+      "military-axe": "Machado Militar",
+      "hunting-spear": "Lança de Caça"
+    }
+  },
+  "campaigns": {
+    "eyebrow": "Tipos de campanha · Módulo Básico, passo 1",
+    "title": "Cada campanha, um orçamento.",
+    "intro": "O tipo de campanha define os pontos de atributo, de aprimoramento e de perícia com que um personagem começa, e quantos inimigos ele carrega.",
+    "columns": {
+      "type": "Tipo de campanha",
+      "attributes": "Atributos",
+      "enhancements": "Aprimoramentos",
+      "skills": "Perícias",
+      "enemies": "Inimigos",
+      "examples": "Exemplos"
+    },
+    "types": {
+      "realistic-terror": "Realista/Terror",
+      "adventure-fantasy": "Aventura/Fantasia",
+      "medieval-horror": "Horror Medieval",
+      "espionage-heroic": "Espionagem/Heroico",
+      "immortals-heroes": "Imortais/Heróis"
+    },
+    "perYears": "1 / {{years}} anos",
+    "atLeast": "ao menos {{count}}",
+    "note": "Outros ambientes seguem as mesmas regras genéricas: II Guerra, Egito Antigo, piratas, Japão feudal, Renascença, Império Romano, futurista, Guerra do Vietnã."
+  },
+  "roadmap": {
+    "eyebrow": "Roteiro",
+    "title": "Primeiro os dados, depois o motor.",
+    "phase1": {
+      "label": "Fase 1",
+      "text": "Serviço de consulta: base de dados, endpoints do catálogo, telas de busca e publicação."
+    },
+    "phase2": {
+      "label": "Fase 2",
+      "text": "Motor de regras, com ferramentas para testar os cálculos."
+    },
+    "afterMvp": {
+      "label": "Depois do MVP",
+      "text": "Integrações com motores de jogo externos."
+    }
+  },
+  "api": {
+    "eyebrow": "API",
+    "title": "REST simples, por entidade.",
+    "intro": "Endpoints convencionais e sem esperteza, para que qualquer cliente reutilize o mesmo contrato. Erro em formato padronizado: 404 para id inexistente, 400 para parâmetro inválido.",
+    "note": "Rotas ilustrativas, sujeitas a mudança.",
+    "detailNote": "… e /:id em cada uma."
+  },
+  "footer": {
+    "summary": "Fase 1: serviço de consulta. Fase 2: o motor de regras. A base de dados vem primeiro porque tudo o resto depende dela.",
+    "credits": "Sistema Daemon, conteúdo aberto © 1998 Daemon Editora. Autores: Marcelo Del Debbio, Norson Botrel et al. Usado sob a Licença Daemon.",
+    "manual": "Sistema Daemon · Daemon Editora · Manual 1.04 · Dez/2022",
+    "wiki": "Wiki oficial",
+    "repositories": "Código-fonte no GitHub"
+  }
+}

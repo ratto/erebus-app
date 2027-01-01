@@ -17,6 +17,9 @@
     "e2e:open": "cypress open"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.3",
+    "@fontsource/eb-garamond": "^6.0.3",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
     "@reduxjs/toolkit": "^2.17.0",
     "@tanstack/react-query": "^5.109.0",
     "axios": "^1.23.0",

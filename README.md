@@ -1,6 +1,6 @@
 # erebus-app
 
-Frontend of the Erebus ecosystem: a React 19 + Vite + TypeScript single-page application.
+Frontend of the Erebus ecosystem: a React 19 + Vite + TypeScript single-page application. Its home page (`/`) is the landing page that presents the project, in English and Brazilian Portuguese, with light and dark themes.
 The design is described in the app HLD, in the `erebus-project` repository (`docs/hld-erebus-app.md`).
 
 ## Requirements
@@ -17,7 +17,7 @@ npm run dev           # http://localhost:5173
 
 `package-lock.json` is not versioned: `npm install` generates it locally.
 
-`.env.example` lists the environment variables. The hello world page does not call the API yet, so no `.env` file is needed.
+`.env.example` lists the environment variables. The application does not call the API yet, so no `.env` file is needed.
 
 ## Scripts
 
@@ -38,16 +38,16 @@ The application follows MVVM with factory-pattern components and hooks (ADR-007)
 
 ```
 src/
-├── components/   # View: general/ (shared) and pages/
+├── components/   # View: general/ (shared), landing/ (sections of the landing page) and pages/
 ├── hooks/        # ViewModel: Domain Hooks
 ├── gateways/     # Model: HTTP calls to erebus-api
-├── domain/       # Model: domain entities
+├── domain/       # Model: domain entities, page content and preference types
 ├── router/       # Routes
-├── store/        # Redux store and slices
+├── store/        # Redux store and slices; preferences are kept in localStorage
 ├── query/        # TanStack Query client
 ├── i18n/         # Translations
-├── theme/        # styled-components theme
-└── test/         # Vitest setup
+├── theme/        # Design tokens, global style and self-hosted typefaces
+└── test/         # Vitest setup and test helpers
 tests/cypress/    # Cypress (E2E) only
 ```
 

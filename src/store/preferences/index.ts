@@ -1,15 +1,14 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { DEFAULT_PREFERENCES, type Language, type Preferences, type ThemeMode } from '../../domain/preferences/index.ts'
 
-/** User interface preferences held in the global state. */
-export interface PreferencesState {
-  readonly language: 'en'
-}
-
-const initialState: PreferencesState = { language: 'en' }
-
-/** Redux slice for the user preferences. It is not persisted yet. */
+/** Redux slice for the user preferences. */
 export const preferencesSlice = createSlice({
   name: 'preferences',
-  initialState,
-  reducers: {},
+  initialState: DEFAULT_PREFERENCES as Preferences,
+  reducers: {
+    languageChanged: (state, action: PayloadAction<Language>) => ({ ...state, language: action.payload }),
+    themeChosen: (state, action: PayloadAction<ThemeMode>) => ({ ...state, themeChoice: action.payload }),
+  },
 })
+
+export const { languageChanged, themeChosen } = preferencesSlice.actions
