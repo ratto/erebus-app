@@ -1,5 +1,16 @@
 {
   "home": {
     "title": "Hello, Erebus"
+  },
+  "error": {
+    "notFound": {
+      "title": "Page not found",
+      "message": "The address you opened does not exist in Erebus."
+    },
+    "unexpected": {
+      "title": "Something went wrong",
+      "message": "This page could not be displayed."
+    },
+    "backHome": "Back to the home page"
   }
 }
